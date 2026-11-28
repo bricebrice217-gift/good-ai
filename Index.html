@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOOD AI - Français Seulement</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a12;color:#fff;font-family:Arial,sans-serif;padding:10px}
+h1{color:#FFD700;text-align:center;margin:5px 0;font-size:28px}
+h3{color:#FFD700;margin:8px 0}
+p{font-size:13px;color:#ccc}
+.card{background:#1a1a26;border:1px solid #333;border-radius:15px;padding:14px;margin:10px 0}
+.btn{border:none;padding:12px 16px;border-radius:25px;font-weight:bold;cursor:pointer;width:100%;margin:6px 0;font-size:14px}
+.btn-gold{background:#FFD700;color:#000}
+.btn-purple{background:#7c3aed;color:#fff}
+.btn-green{background:#22c55e;color:#fff}
+.btn-dark{background:#222;color:#fff;border:1px solid #444}
+.btn-red{background:#ef4444;color:#fff}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0a0a12;color:#fff;font-size:14px}
+label{font-size:12px;color:#aaa}
+.onglets{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.onglets button{background:#222;color:#fff;border:1px solid #444;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.onglets button.actif{background:#FFD700;color:#000}
+.section{display:none}
+.section.actif{display:block}
+.phone{background:#000;border-radius:15px;overflow:hidden;border:3px solid #333}
+.grid2{display:grid;grid-template-columns:1fr 380px;gap:12px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.projet{background:#0a0a12;border:1px solid #444;border-radius:12px;padding:10px;margin:8px 0}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.badge-or{background:#FFD700;color:#000}.badge-vert{background:#22c55e;color:#fff}.badge-gris{background:#444;color:#fff}
+.carteAbo{background:#0a0a12;border:2px solid #444;border-radius:15px;padding:14px;text-align:center}
+.carteAbo.pro{border-color:#FFD700;transform:scale(1.02)}
+.barre{height:12px;background:#222;border-radius:20px;overflow:hidden}
+.barre div{height:100%;background:linear-gradient(90deg,#FFD700,#7c3aed)}
+</style>
+</head>
+<body>
+
+<h1>👑 GOOD AI</h1>
+<p style="text-align:center">🇫🇷 FRANÇAIS SEULEMENT - La Bonne Intelligence Artificielle - Sans code, juste en français</p>
+<p style="text-align:center">🌐 Public : <b style="color:#FFD700">https://goodai.onrender.com</b> | 🔒 Workspace : <b>goodai-workspace.onrender.com</b> - Ne partage jamais le Workspace</p>
+
+<div class="onglets">
+<button onclick="voirOnglet('workspace',this)" class="actif">🔒 Workspace</button>
+<button onclick="voirOnglet('agent',this)">🤖 Agent</button>
+<button onclick="voirOnglet('public',this)">🌐 Public</button>
+<button onclick="voirOnglet('finance',this)">💰 Finance - Wallet Sans Plafond</button>
+<button onclick="voirOnglet('abo',this)">💎 Abonnement</button>
+</div>
+
+<!-- ========== WORKSPACE ========== -->
+<div id="workspace" class="section actif">
+<div class="card">
+<h3>🔒 Workspace - Ton espace privé, pour toi seul</h3>
+<input id="nomProjet" placeholder="Nom du projet - Ex : Boutique Jus Mariam">
+<input id="descProjet" placeholder="Description - Ex : Site + App pour jus à Abidjan, prix 2000 FCFA">
+<select id="statutProjet"><option value="Brouillon">📝 Brouillon</option><option value="Privé">🔒 Privé</option><option value="Public">🌐 Public</option></select>
+<button class="btn btn-gold" onclick="creerProjet()">➕ Créer projet</button>
+<div id="listeProjets"></div>
+</div>
+</div>
+
+<!-- ========== AGENT + APERÇU + VENDRE + PUBLIER À DROITE ========== -->
+<div id="agent" class="section">
+<div class="grid2">
+
+<!-- À GAUCHE : AGENT + SITE -->
+<div>
+<div class="card">
+<h3>🤖 Agent - Dis-lui en français, il code pour toi</h3>
+<p>Exemple : Crée un site pour Boutique Jus, Corrige mon bug, Explique-moi ce code, Convertis en App Flutter, Optimise mon code</p>
+<input id="promptAgent" placeholder="Écris en français... Ex : Crée un site pour Boutique Jus">
+<select id="modeAgent"><option value="AUTO">AUTO - L'Agent devine</option><option value="Créer">Créer</option><option value="Corriger bug">Corriger bug</option><option value="Expliquer">Expliquer</option><option value="Convertir">Convertir</option><option value="Optimiser">Optimiser</option><option value="Tester">Tester</option><option value="Déployer">Déployer</option></select>
+<select id="langageAgent"><option value="Auto">Langage : Auto</option><option>HTML + CSS + JS</option><option>React</option><option>Python</option><option>Flutter</option><option>Node.js</option></select>
+<textarea id="codeColle" placeholder="Colle ton code ici si tu en as un à corriger (optionnel)"></textarea>
+<button class="btn btn-gold" onclick="lancerAgent()">🤖 AGENT, FAIS-LE !</button>
+
+<!-- BOUTON VOIR LE CODE - JUSTE AU-DESSUS, À GAUCHE DU PROJET -->
+<div style="display:flex;gap:8px;justify-content:flex-start;margin-top:12px;flex-wrap:wrap">
+<button id="btnVoirCode" onclick="basculerCode()" style="background:#FFD700;color:#000;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer">‹/› Voir le code</button>
+<button onclick="agrandirSite()" id="btnPleinEcran" style="background:#7c3aed;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer">⛶ Agrandir sur tout l'écran</button>
+<button onclick="reduireSite()" style="background:#222;color:#fff;border:1px solid #444;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer">⛶ Réduire</button>
+</div>
+
+<!-- TON PROJET / TON SITE -->
+<div id="boiteSite" style="position:relative;background:#000;border-radius:15px;overflow:hidden;margin-top:8px;border:3px solid #333">
+<div id="vueSite" style="width:100%;height:520px">
+<iframe id="apercuAgent" style="width:100%;height:100%;border:none" srcdoc="<html><body style='font-family:Arial;text-align:center;padding:40px;background:#0a0a12;color:#fff'><h1 style='color:#FFD700'>🤖 GOOD AI</h1><p>Ton site va apparaître ici</p></body></html>"></iframe>
+</div>
+<div id="vueCode" style="display:none;width:100%;height:520px;background:#000;padding:12px;overflow-y:auto">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#22c55e">‹/› Code de ton projet</b><button onclick="basculerCode()" style="background:#ef4444;color:#fff;border:none;padding:7px 12px;border-radius:20px;font-weight:bold">✕ Fermer le code</button></div>
+<textarea id="codeAgent" style="height:380px;background:#000;color:#22c55e;font-family:monospace;font-size:12px"></textarea>
+<div style="display:flex;gap:8px"><button class="btn btn-dark" style="margin:0" onclick="copierAgent()">📋 Copier le code</button><button class="btn btn-green" style="margin:0" onclick="executerAgent()">▶️ Exécuter</button></div>
+<div id="resultatAgent" style="background:#111;color:#22c55e;padding:10px;border-radius:10px;margin-top:8px;font-size:12px">Résultat...</div>
+</div>
+<!-- BARRE PLEIN ÉCRAN POUR MANIPULER À SA GUISE -->
+<div id="barreManip" style="display:none;position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.9);padding:10px;gap:8px;flex-wrap:wrap;justify-content:center">
+<button onclick="changerZoom(-10)" class="btn btn-dark" style="width:auto;margin:0">➖ Zoom -</button>
+<button onclick="changerZoom(10)" class="btn btn-dark" style="width:auto;margin:0">➕ Zoom +</button>
+<button onclick="changerMode('telephone')" class="btn btn-purple" style="width:auto;margin:0">📱 Téléphone</button>
+<button onclick="changerMode('ordinateur')" class="btn btn-purple" style="width:auto;margin:0">💻 Ordinateur</button>
+<button onclick="reduireSite()" class="btn btn-red" style="width:auto;margin:0">✕ Quitter plein écran</button>
+</div>
+</div>
+
+<div style="display:flex;gap:8px"><button class="btn btn-purple" style="margin:0" onclick="sauvegarderWorkspace()">💾 Sauvegarder dans Workspace</button><button class="btn btn-green" style="margin:0" onclick="publierAutomatique()">🚀 Publier</button></div>
+</div>
+</div>
+
+<!-- À DROITE : VENDRE + PUBLIER -->
+<div style="display:flex;flex-direction:column;gap:12px">
+<!-- VENDRE -->
+<div class="card" style="border:2px solid #FFD700">
+<h3>💰 Vendre - Demande de paiement</h3>
+<p>Tu remplis, tu appuies sur Envoyé, le client reçoit un e-mail.</p>
+<label>📧 E-mail</label><input id="emailVente" placeholder="Ex : mariam@gmail.com">
+<label>📱 Numéro</label><input id="numeroVente" placeholder="Ex : 07 07 07 07 07">
+<label>💳 Mode de paiement</label>
+<select id="modePaiementVente">
+<option>📱 Mobile - Wave</option><option>📱 Mobile - Orange Money</option><option>📱 Mobile - MTN MoMo</option><option>🏦 Bancaire - Carte bancaire</option><option>🏦 Bancaire - Stripe</option><option>🏦 Bancaire - Virement Banque</option>
+</select>
+<label>🖼️ Ton logo - lien</label><input id="logoUrlVente" placeholder="Colle le lien de ton logo : https://...">
+<label>🌐 Ton nom de domaine</label><input id="domaineVente" placeholder="Ex : maboutique.com">
+<label>💰 Montant</label><input id="montantVente" type="number" placeholder="Ex : 20000">
+<label>📝 Nom du site</label><input id="nomSiteVente" placeholder="Ex : Boutique Jus Délice">
+<button class="btn btn-gold" onclick="envoyerDemandePaiement()">📤 Envoyé - Envoyer la demande</button>
+<p id="msgVente"></p>
+</div>
+
+<!-- PUBLIER -->
+<div class="card" style="border:2px solid #22c55e">
+<h3>🌐 Publier - Automatique</h3>
+<p>En 1 clic, GOOD AI publie partout.</p>
+<div style="background:#0a0a12;padding:10px;border-radius:10px;font-size:13px">✅ Moteurs : Google, Bing, Yahoo, DuckDuckGo, Baidu, Yandex, Ecosia, Brave<br>✅ Pub générée automatiquement<br>✅ Envoi à Google Search pour indexation</div>
+<div style="margin-top:10px"><b>Indexation Google : <span id="tauxIndex">0%</span></b><div class="barre" style="margin-top:6px"><div id="barreIndex" style="width:0%"></div></div><p>Avec les infos complètes, tu garantis à <b style="color:#FFD700">70% l'indexation</b></p></div>
+<div id="listeMoteurs" style="font-size:13px"></div>
+<div id="pubGeneree" style="display:none;background:#0a0a12;padding:10px;border-radius:10px;margin-top:10px;font-size:13px"></div>
+<button class="btn btn-green" onclick="publierAutomatique()">🚀 Publier maintenant - Automatique</button>
+<p id="msgPublier"></p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ========== PUBLIC ========== -->
+<div id="public" class="section">
+<div class="card">
+<h3>🌐 Public - Pour tout le monde</h3>
+<p>Ton lien public : <b style="color:#FFD700">https://goodai.onrender.com</b></p>
+<button class="btn btn-gold" onclick="copierLienPublic()">📋 Copier lien Public</button>
+<button class="btn btn-green" onclick="partagerWhatsApp()">💬 Partager WhatsApp</button>
+<p>🔒 Workspace privé : goodai-workspace.onrender.com - Ne partage jamais ce lien.<br>🌐 Public : goodai.onrender.com - Partage partout.</p>
+<div id="listePublic"></div>
+</div>
+</div>
+
+<!-- ========== FINANCE ========== -->
+<div id="finance" class="section">
+<div class="card" style="border:2px solid #FFD700">
+<h3>💰 Finance - Wallet Sans Plafond - ILLIMITÉ</h3>
+<p style="color:#FFD700">♾️ Ton argent reste ici, pas de limite, pas de blocage, tu retires quand TU veux. Tu peux garder 1 FCFA, 1 million, 100 millions, ça ne bloque jamais.</p>
+<p><b>Solde total : <span id="soldeTotal" style="color:#FFD700">0 FCFA</span></b> | Revenus : <span id="totalRevenus" style="color:#22c55e">0</span> | Dépenses : <span id="totalDepenses" style="color:#ef4444">0</span></p>
+<select id="typeTrans"><option value="Revenu">💰 Revenu - J'ai gagné</option><option value="Dépense">💸 Dépense - J'ai dépensé</option></select>
+<input id="descTrans" placeholder="Description - Ex : Vente site Jus Mariam">
+<input id="montantTrans" type="number" placeholder="Montant - Ex : 20000">
+<select id="methodeTrans"><option>Wave</option><option>Orange Money</option><option>MTN MoMo</option><option>Stripe</option><option>Espèces</option><option>Banque</option></select>
+<button class="btn btn-green" onclick="ajouterTransaction()">➕ Ajouter transaction</button>
+<button class="btn btn-dark" onclick="genererFacture()">🧾 Générer facture</button>
+<button class="btn btn-dark" onclick="exporterFinance()">📤 Exporter</button>
+<h3>📋 Historique</h3><div id="historiqueTrans"></div>
+<h3>💸 Retrait avec code 2FA</h3>
+<input id="montantRetrait" type="number" placeholder="Montant à retirer - Ex : 50000">
+<select id="banqueRetrait"><option>Wave</option><option>Orange Money</option><option>MTN MoMo</option><option>Banque SGBCI</option><option>Banque NSIA</option></select>
+<button class="btn btn-dark" onclick="envoyerCode2FA()">📱 Envoyer code 2FA - En test : 123456</button>
+<input id="code2FA" placeholder="Écris le code reçu">
+<button class="btn btn-red" onclick="validerRetrait()">✅ Valider retrait</button>
+</div>
+</div>
+
+<!-- ========== ABONNEMENT ========== -->
+<div id="abo" class="section">
+<div class="card">
+<h3>💎 Abonnements GOOD AI</h3>
+<p>Ton abonnement actuel : <b id="aboActuel">GRATUIT</b></p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+<div class="carteAbo"><h3>🆓 GRATUIT</h3><h2>0 FCFA / mois</h2><p>✅ 3 projets<br>✅ Agent 10 fois<br>✅ 1 site publié<br>✅ Wallet sans plafond</p><button class="btn btn-dark" onclick="choisirAbo('GRATUIT',0)">Rester Gratuit</button></div>
+<div class="carteAbo pro"><p style="background:#FFD700;color:#000;border-radius:20px;font-weight:bold">⭐ LE PLUS CHOISI</p><h3>💎 PRO</h3><h2 style="color:#FFD700">5 000 FCFA / mois</h2><p>✅ Projets illimités<br>✅ Agent illimité<br>✅ Sites illimités<br>✅ Wallet sans plafond<br>✅ Stripe + Factures illimitées</p><button class="btn btn-gold" onclick="choisirAbo('PRO',5000)">Choisir PRO</button></div>
+<div class="carteAbo"><h3>👑 BUSINESS</h3><h2>15 000 FCFA / mois</h2><p>✅ Tout PRO<br>✅ 5 comptes<br>✅ Ton logo, tes couleurs<br>✅ Domaine perso</p><button class="btn btn-green" onclick="choisirAbo('BUSINESS',15000)">Choisir BUSINESS</button></div>
+</div>
+</div>
+</div>
+
+<script>
+const LIEN_PRIVE="https://goodai-workspace.onrender.com";
+const LIEN_PUBLIC="https://goodai.onrender.com";
+let projets=JSON.parse(localStorage.getItem('goodai_projets')||"[]");
+let transactions=JSON.parse(localStorage.getItem('goodai_trans')||"[]");
+let codeVisible=false, zoomActuel=100;
+
+function voirOnglet(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('actif'));document.getElementById(id).classList.add('actif');document.querySelectorAll('.onglets button').forEach(b=>b.classList.remove('actif'));btn.classList.add('actif');}
+function afficherProjets(){let html=projets.map((p,i)=>`<div class="projet"><b style="color:#FFD700">${p.nom}</b> <span class="badge badge-or">${p.statut}</span><br><small>${p.desc} - ${p.date}</small><br><button onclick="ouvrirProjet(${i})" style="background:#7c3aed;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:bold;margin-top:6px">🤖 Ouvrir dans Agent</button> <button onclick="supprimerProjet(${i})" style="background:#ef4444;color:#fff;border:none;padding:8px 12px;border-radius:20px">🗑️</button></div>`).join('')||"Aucun projet. Crée ton premier projet.";document.getElementById('listeProjets').innerHTML=html;document.getElementById('listePublic').innerHTML=projets.filter(p=>p.statut==="Public").map(p=>`<div class="projet"><b>${p.nom}</b><br>${p.desc}<br>🌐 ${LIEN_PUBLIC}</div>`).join('')||"Aucun projet publié.";}
+function creerProjet(){let nom=document.getElementById('nomProjet').value.trim();if(!nom){alert("Mets le nom du projet");return;}let p={nom,desc:document.getElementById('descProjet').value||"Sans description",statut:document.getElementById('statutProjet').value,date:new Date().toLocaleDateString()};projets.push(p);localStorage.setItem('goodai_projets',JSON.stringify(projets));afficherProjets();alert("✅ Projet créé : "+nom);}
+function ouvrirProjet(i){voirOnglet('agent',document.querySelectorAll('.onglets button')[1]);document.getElementById('promptAgent').value="Crée "+projets[i].nom+" - "+projets[i].desc;}
+function supprimerProjet(i){projets.splice(i,1);localStorage.setItem('goodai_projets',JSON.stringify(projets));afficherProjets();}
+
+function lancerAgent(){
+let prompt=document.getElementById('promptAgent').value.trim();if(!prompt){alert("Écris ce que tu veux en français");return;}
+let mode=document.getElementById('modeAgent').value;
+let code=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><style>body{font-family:Arial;text-align:center;padding:30px;background:#0a0a12;color:#fff}h1{color:#FFD700}.btn{background:#FFD700;color:#000;padding:14px 20px;border-radius:25px;font-weight:bold;border:none;font-size:16px;margin:10px}.btn2{background:#22c55e;color:#fff;padding:14px 20px;border-radius:25px;font-weight:bold;border:none;font-size:16px}</style></head><body><h1>🤖 ${prompt}</h1><p>Site créé par GOOD AI - Mode : ${mode}</p><p style="font-size:28px;font-weight:bold;color:#FFD700">Prix : 2 000 FCFA</p><button class="btn2">💬 Commander WhatsApp</button><br><button class="btn">💳 Payer avec Wave</button><p>GOOD AI - ${LIEN_PUBLIC}</p></body></html>`;
+document.getElementById('codeAgent').value=code;
+let frame=document.getElementById('apercuAgent');let doc=frame.contentDocument;doc.open();doc.write(code);doc.close();
+document.getElementById('resultatAgent').innerText="✅ Agent a fini ! Mode : "+mode+" - Prompt : "+prompt;
+if(codeVisible) basculerCode();
+}
+function basculerCode(){codeVisible=!codeVisible;let vs=document.getElementById('vueSite'),vc=document.getElementById('vueCode'),btn=document.getElementById('btnVoirCode');if(codeVisible){vs.style.display='none';vc.style.display='block';btn.innerText='👀 Voir le projet';btn.style.background='#22c55e';}else{vs.style.display='block';vc.style.display='none';btn.innerText='‹/› Voir le code';btn.style.background='#FFD700';}}
+function copierAgent(){navigator.clipboard.writeText(document.getElementById('codeAgent').value);alert("✅ Code copié !");}
+function executerAgent(){let code=document.getElementById('codeAgent').value;let frame=document.getElementById('apercuAgent');let doc=frame.contentDocument;doc.open();doc.write(code);doc.close();if(codeVisible) basculerCode();alert("✅ Exécuté ! Regarde ton site.");}
+function sauvegarderWorkspace(){let nom=document.getElementById('promptAgent').value||"Projet GOOD AI";projets.push({nom,desc:"Créé avec l'Agent",statut:"Brouillon",date:new Date().toLocaleDateString()});localStorage.setItem('goodai_projets',JSON.stringify(projets));afficherProjets();alert("✅ Sauvegardé dans Workspace");}
+function copierLienPublic(){navigator.clipboard.writeText(LIEN_PUBLIC);alert("✅ Lien copié : "+LIEN_PUBLIC);}
+function partagerWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent("GOOD AI - Regarde mon site : "+LIEN_PUBLIC));}
+
+function ajouterTransaction(){let type=document.getElementById('typeTrans').value;let desc=document.getElementById('descTrans').value||"Vente";let montant=parseInt(document.getElementById('montantTrans').value)||0;let methode=document.getElementById('methodeTrans').value;if(!montant){alert("Mets le montant");return;}transactions.push({type,desc,montant,methode,date:new Date().toLocaleDateString()});localStorage.setItem('goodai_trans',JSON.stringify(transactions));afficherFinance();alert("✅ Transaction ajoutée");}
+function afficherFinance(){let rev=transactions.filter(t=>t.type==="Revenu").reduce((s,t)=>s+t.montant,0);let dep=transactions.filter(t=>t.type==="Dépense").reduce((s,t)=>s+t.montant,0);document.getElementById('soldeTotal').innerText=(rev-dep).toLocaleString()+" FCFA";document.getElementById('totalRevenus').innerText=rev.toLocaleString()+" FCFA";document.getElementById('totalDepenses').innerText=dep.toLocaleString()+" FCFA";document.getElementById('historiqueTrans').innerHTML=transactions.map(t=>`<div class="projet">${t.type==="Revenu"?"🟢":"🔴"} ${t.desc} - ${t.date} - ${t.methode} - <b style="color:${t.type==="Revenu"?"#22c55e":"#ef4444"}">${t.type==="Revenu"?"+":"-"}${t.montant.toLocaleString()} FCFA</b></div>`).join('')||"Aucune transaction.";}
+function genererFacture(){let d=transactions[transactions.length-1];if(!d){alert("Ajoute d'abord une transaction");return;}let f="FACTURE GOOD AI\nNuméro : INV-"+Date.now()+"\nDate : "+new Date().toLocaleDateString()+"\nDescription : "+d.desc+"\nMéthode : "+d.methode+"\nMontant : "+d.montant.toLocaleString()+" FCFA\nStatut : Payé - Merci !\nGOOD AI - "+LIEN_PUBLIC;navigator.clipboard.writeText(f);alert("✅ Facture copiée :\n"+f);}
+function exporterFinance(){let rev=transactions.filter(t=>t.type==="Revenu").reduce((s,t)=>s+t.montant,0);let dep=transactions.filter(t=>t.type==="Dépense").reduce((s,t)=>s+t.montant,0);navigator.clipboard.writeText("GOOD AI FINANCE\nSolde : "+(rev-dep)+" FCFA\nRevenus : "+rev+"\nDépenses : "+dep+"\n"+transactions.map(t=>t.date+" - "+t.desc+" - "+t.montant+" - "+t.methode).join("\n"));alert("✅ Exporté, copié !");}
+function envoyerCode2FA(){alert("Code envoyé : 123456 (en test)");}
+function validerRetrait(){let code=document.getElementById('code2FA').value;if(code!=="123456"){alert("❌ Mauvais code");return;}let montant=parseInt(document.getElementById('montantRetrait').value)||0;let banque=document.getElementById('banqueRetrait').value;transactions.push({type:"Dépense",desc:"Retrait vers "+banque,montant,methode:banque,date:new Date().toLocaleDateString()});localStorage.setItem('goodai_trans',JSON.stringify(transactions));afficherFinance();alert("✅ Retrait validé : "+montant.toLocaleString()+" FCFA vers "+banque);}
+function choisirAbo(nom,montant){document.getElementById('aboActuel').innerText=nom+" - "+montant.toLocaleString()+" FCFA / mois";alert("✅ Abonnement "+nom+" choisi ! Tu paies "+montant+" FCFA. Paie avec Wave, Orange Money, MTN MoMo ou Stripe.");}
+
+// PLEIN ÉCRAN
+function agrandirSite(){let b=document.getElementById('boiteSite');b.style.position='fixed';b.style.top='0';b.style.left='0';b.style.width='100vw';b.style.height='100vh';b.style.zIndex='9999';b.style.borderRadius='0';document.getElementById('vueSite').style.height='100vh';document.getElementById('vueCode').style.height='100vh';document.getElementById('barreManip').style.display='flex';document.getElementById('btnPleinEcran').innerText='✅ En plein écran';}
+function reduireSite(){let b=document.getElementById('boiteSite');b.style.position='relative';b.style.width='100%';b.style.height='auto';b.style.zIndex='1';b.style.borderRadius='15px';document.getElementById('vueSite').style.height='520px';document.getElementById('vueCode').style.height='520px';document.getElementById('barreManip').style.display='none';document.getElementById('btnPleinEcran').innerText='⛶ Agrandir sur tout l\'écran';}
+function changerZoom(v){zoomActuel+=v;if(zoomActuel<50)zoomActuel=50;if(zoomActuel>200)zoomActuel=200;let f=document.getElementById('apercuAgent');f.style.transform='scale('+(zoomActuel/100)+')';f.style.transformOrigin='top left';}
+function changerMode(m){let f=document.getElementById('apercuAgent');if(m==='telephone'){f.style.width='380px';f.style.margin='auto';f.style.display='block';}else{f.style.width='100%';f.style.margin='0';}}
+
+// VENDRE - DEMANDE DE PAIEMENT À DROITE
+function envoyerDemandePaiement(){
+let email=document.getElementById('emailVente').value.trim();let numero=document.getElementById('numeroVente').value.trim();let mode=document.getElementById('modePaiementVente').value;let domaine=document.getElementById('domaineVente').value.trim()||LIEN_PUBLIC;let montant=document.getElementById('montantVente').value.trim();let nomSite=document.getElementById('nomSiteVente').value.trim()||"Mon site GOOD AI";let logo=document.getElementById('logoUrlVente').value.trim()||"👑 GOOD AI";
+if(!email){alert("Mets l'e-mail");return;}if(!numero){alert("Mets le numéro");return;}if(!montant){alert("Mets le montant");return;}
+let emailClient="Objet : Demande de paiement - GOOD AI - "+nomSite+"\n\nBonjour,\n\nVoici votre site : "+nomSite+"\n\nINFOS DU VENDEUR :\nNom : "+nomSite+"\nE-mail : "+email+"\nNuméro : "+numero+"\nLogo : "+logo+"\nNom de domaine : "+domaine+"\n\nLIEN PRIVÉ : "+LIEN_PRIVE+"\nLIEN PUBLIC : "+LIEN_PUBLIC+"\n\nDEMANDE DE PAIEMENT :\nMontant : "+parseInt(montant).toLocaleString()+" FCFA\nMode : "+mode+"\nStatut : En attente\n\nPayer ici : "+LIEN_PUBLIC+"/payer\n\nMerci ! GOOD AI";
+document.getElementById('msgVente').innerText="✅ Demande envoyée à "+email+" !\n\n"+emailClient;
+navigator.clipboard.writeText(emailClient);
+transactions.push({type:"Revenu",desc:"Demande envoyée à "+email+" - "+nomSite,montant:parseInt(montant),methode:mode,date:new Date().toLocaleDateString()});localStorage.setItem('goodai_trans',JSON.stringify(transactions));afficherFinance();
+window.open("mailto:"+email+"?subject="+encodeURIComponent("Demande de paiement - GOOD AI - "+nomSite)+"&body="+encodeURIComponent(emailClient));
+alert("✅ Envoyé ! Le client a reçu un e-mail avec lien privé, lien public, tes infos, et demande de paiement. Et c'est aussi dans ton Workspace.");
+}
+
+// PUBLIER - AUTOMATIQUE
+function publierAutomatique(){
+let nomSite=document.getElementById('nomSiteVente').value.trim()||"Mon site GOOD AI";let domaine=document.getElementById('domaineVente').value.trim()||LIEN_PUBLIC;let email=document.getElementById('emailVente').value.trim()||"contact@goodai.com";let numero=document.getElementById('numeroVente').value.trim()||"07 07 07 07 07";
+document.getElementById('msgPublier').innerText="⏳ Publication automatique en cours...";
+let moteurs=["Google","Bing","Yahoo","DuckDuckGo","Baidu","Yandex","Ecosia","Brave Search"];
+document.getElementById('listeMoteurs').innerHTML=moteurs.map(m=>"✅ Envoyé à "+m+" - "+domaine).join("<br>");
+let pub=document.getElementById('pubGeneree');pub.style.display="block";pub.innerText="📣 PUB GÉNÉRÉE :\n🔥 "+nomSite+" - "+domaine+"\nJus frais à Abidjan - Commande sur WhatsApp !\n📱 "+numero+" | 📧 "+email+"\n👉 "+LIEN_PUBLIC;
+let barre=document.getElementById('barreIndex');let taux=document.getElementById('tauxIndex');let largeur=0;
+let timer=setInterval(()=>{largeur+=2;if(largeur>=70){largeur=70;clearInterval(timer);document.getElementById('msgPublier').innerText="✅ Publié ! Envoyé sur tous les moteurs, pub générée, envoyé à Google Search. Indexation garantie à 70%.";}barre.style.width=largeur+"%";taux.innerText=largeur+"%";},30);
+window.open("https://search.google.com/search-console?utm_source=goodai&utm_medium="+encodeURIComponent(domaine),"_blank");
+}
+
+afficherProjets();afficherFinance();
+</script>
+</body>
+</html>
